@@ -21,6 +21,14 @@ Every ROM in the installer writes to the phone for real. There are no demo entri
 | Google Pixel 6a (`bluejay`) | LineageOS (official) | ✅ Works | official build from the LineageOS site |
 | Xiaomi Mi Pad 4 (`clover`) | PixelExperience Plus 13 | ✅ Works | build `20240126` |
 | Xiaomi Mi Pad 4 Plus (`clover`) | PixelExperience Plus 13 | Untested, same codename as Mi Pad 4 | |
+| Xiaomi Redmi Note 11S NFC (`fleur`) | Project Infinity X v4.2 | ✅ Works | build `20261124` |
+| POCO M4 Pro NFC(`fleur`) | Project Infinity X v4.2 | Untested, same codename | build `20261124` |
+| Xiaomi Redmi Note 11S Non-NFC (`miel`) | Project Infinity X v4.2 | Untested, same process as fleur, rom intercompatibility | build `20261124` |
+| POCO M4 Pro Non-NFC (`miel`) | Project Infinity X v4.2 | Untested, same process as fleur, rom intercompatibility | build `20261124` |
+| Xiaomi Redmi Note 11S (`fleur`) | AxionAOSP v2.9 | ✅ Works | build `20261011` |
+| POCO M4 Pro NFC(`fleur`) | AxionAOSP v2.9 | Untested, same codename | build `20261011` |
+| Xiaomi Redmi Note 11S Non-NFC (`miel`) | AxionAOSP v2.9 | Untested, same process as fleur, rom intercompatibility | build `20261011` |
+| POCO M4 Pro Non-NFC (`miel`) | AxionAOSP v2.9 | Untested, same process as fleur, rom intercompatibility | build `20261011` |
 
 Tested from Chrome on Windows. Chrome or Edge on a computer is required (WebUSB). Firefox and Safari do not support it.
 

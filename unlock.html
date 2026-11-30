@@ -39,6 +39,7 @@
 <button class="dtab" role="tab" data-dev="flame" data-i18n="unlock.tab.flame">Google Pixel 4</button>
 <button class="dtab" role="tab" data-dev="bluejay" data-i18n="unlock.tab.bluejay">Google Pixel 6a</button>
 <button class="dtab" role="tab" data-dev="clover" data-i18n="unlock.tab.clover">Xiaomi Mi Pad 4</button>
+<button class="dtab" role="tab" data-dev="fleur" data-i18n="unlock.tab.fleur">Xiaomi Redmi Note 11S / POCO M4 Pro</button>
 </div>
 
 <!-- ============ Pixel 4 ============ -->
@@ -118,6 +119,28 @@ fastboot getvar unlocked</pre>
 <h3 data-i18n="unlock.tool.h3.status">Check status</h3>
 <div class="row"><button class="btn b-check" data-i18n="unlock.tool.check">Check status</button></div>
 <div class="log" aria-live="polite" data-i18n="unlock.tool.logready.clover">Ready. Put the tablet in Fastboot mode (Power + Volume Down) and connect it with a USB cable. This only reads information, it does not change anything.</div>
+</div>
+</section>
+
+<!-- ===== Redmi Note 11S / POCO M4 Pro ===== -->
+<section class="devpanel" id="dev-fleur" hidden>
+<div data-i18n="unlock.fleur.intro">
+<h2>2. Redmi Note 11S / POCO M4 Pro</h2>
+<p>Xiaomi does not allow a one-command unlock. You need a Mi account and Xiaomi's own <b>Mi Unlock</b> tool, which asks Xiaomi's servers for permission. That is why this page cannot unlock the phone for you, but it can check the result at the end.</p><ol class="journey">
+<li><b>Make a Mi account.</b> <span>Create one at <a href="https://account.xiaomi.com" target="_blank" rel="noopener">account.xiaomi.com</a> and sign in on the phone.</span></li>
+<li><b>Get Xiaomi Unlock Permission.</b> <span>Install <a href="https://play.google.com/store/apps/details?id=com.mi.global.bbs" target="_blank" rel="">Xiaomi Community App</a> on your phone. Log in in to the app with your Mi Account (Must be at least 30 days old before you will have the ablity to apply for bootloader unlock permission). Set app region to Global in ME -> Set up -> Change region -> Global. After that go to ME -> Unlock Bootloader and apply for the unlock permission at 0 CST for bootloader unlock permission.</span></li>
+<li><b>Link the phone to your account.</b> <span>On the phone turn on Developer options (tap the HyperOS version in About 7 times), then in Developer options turn on <i>OEM unlocking</i> and <i>USB debugging</i> and open <i>Mi Unlock status</i> → <i>Add account and device</i>.</span></li>
+<li><b>Wait for the timer.</b> <span>Xiaomi makes you wait before it allows the unlock. The time is set per device and is often several days. The Mi Unlock tool shows exactly how long.</span></li>
+<li><b>Get the Mi Unlock tool.</b> <span>Download it from Xiaomi's official page, <a href="https://en.miui.com/unlock/" target="_blank" rel="noopener">en.miui.com/unlock</a>. It runs on Windows. Check that page for Xiaomi's current rules.</span></li>
+<li><b>Open Fastboot mode.</b> <span>Switch the phone off, then hold <i>Power + Volume Down</i> until the FASTBOOT screen appears. Connect it to the computer.</span></li>
+<li><b>Unlock with the Mi Unlock tool.</b> <span>Sign in with the same Mi account and press <i>Unlock</i>. This erases the phone.</span></li>
+<li><b>Check the result here.</b> <span>Return to Fastboot mode and click <i>Check status</i> below. Then continue on the <a href="index.html#install">Install</a> page.</span></li>
+</ol>
+</div>
+<div class="tool" data-product="fleur" data-unlock="no">
+<h3 data-i18n="unlock.tool.h3.status">Check status</h3>
+<div class="row"><button class="btn b-check" data-i18n="unlock.tool.check">Check status</button></div>
+<div class="log" aria-live="polite" data-i18n="unlock.tool.logready.fleur">Ready. Put the phone in Fastboot mode (Power + Volume Down) and connect it with a USB cable. This only reads information, it does not change anything.</div>
 </div>
 </section>
 

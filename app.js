@@ -93,7 +93,26 @@ const DEVICES = [
   plan:{products:["clover"], flash:[{role:"recovery", partition:"recovery"}],
    manualRecovery:"IMPORTANT: do NOT start Android now. If Android boots, the original recovery can replace the one you just flashed, and you would have to flash it again.\nOpen the recovery by hand:\n  1. Unplug the cable.\n  2. Hold Power + Volume Up on the tablet and keep holding them. The tablet restarts.\n  3. When the Mi logo appears, release Power but keep holding Volume Up until the PixelExperience recovery menu shows.\nStill Android or back at fastboot? Switch the tablet off, enter the bootloader with Power + Volume Down and flash the recovery again.",
    sideloadNote:"Messages about 'metadata' or 'libfs_mgr' during the first install are normal for this ROM, ignore them."},
-  steps:["Verify the files (recovery.img and the ROM zip)","Tablet in Fastboot mode (Power + Volume Down), connect via WebUSB","Flash recovery.img (PE Recovery)","Hold Power + Volume Up to open the recovery (do not boot Android first)","On the tablet: Factory reset -> Format data / factory reset","On the tablet: Apply update -> Apply from ADB, then sideload the ROM zip from this page","Reboot into PixelExperience"]}]}
+  steps:["Verify the files (recovery.img and the ROM zip)","Tablet in Fastboot mode (Power + Volume Down), connect via WebUSB","Flash recovery.img (PE Recovery)","Hold Power + Volume Up to open the recovery (do not boot Android first)","On the tablet: Factory reset -> Format data / factory reset","On the tablet: Apply update -> Apply from ADB, then sideload the ROM zip from this page","Reboot into PixelExperience"]}]},
+  {id:"fleur", brand:"Xiaomi", name:"Redmi Note 11S / POCO M4 Pro", note:"fleur · Project Infinity X work, tested. Bootloader must be unlocked", unlock:"Needs a Mi account, unlock permission and a waiting period (often several days) to unlock. Wipes data.", roms:[
+ {id:"projectinfinityx", name:"Project Infinity X v4.2 (Android 17)", src:"xdaforums.com", tag:"Unofficial, tested", kind:"ok",
+  desc:"Unofficial Project Infinity X build for the Redmi Note 11S / POCO M4 Pro. Its own recovery is installed from boot image, then you sideload the ROM.",
+  url:"https://xdaforums.com/t/rom-17-project-infinity-x-4-2-gapps-unofficial-fleur-miel.4804184/",
+  prereq:"My phone's bootloader is already unlocked, have latest firmware installed, and I understand this ROM only works with its own recovery (TWRP and OrangeFox will result with a bootloop).",
+  files:[
+   {role:"boot", label:"boot.img", ext:".img", minMB:64, sha256:"", hint:"boot.img for fleur from the ROM's download page. The recovery is inside it."},
+   {role:"rom", label:"ROM Zip", ext:".zip", minMB:2000, codename:true, sha256:"", hint:"The main package, named like Project_Infinity-X-4.x-fleur-...-UNOFFICIAL.zip."}],
+  plan:{recoveryName:"Project Infinity X recovery", product:"fleur", flash:[{role:"boot", partition:"boot"}]},
+  steps:["Verify the boot.img and ROM zip","Phone in Bootloader mode (Power + Vol Down), connect via WebUSB","Flash boot.img","Reboot to recovery (the page does it, or pick 'Recovery mode' with the volume keys)","On phone: Factory reset -> Format data / factory reset","On phone: Apply update -> Apply from ADB, then sideload the ROM zip from this page","Reboot into Project Infinity X"]},
+  {id:"axion", name:"AxionAOSP v2.9 (Android 16)", src:"xdaforums.com", tag:"Unofficial, tested", kind:"ok",
+  desc:"Unofficial AxionAOSP build for the Redmi Note 11S / POCO M4 Pro. Its own recovery is installed from boot image, then you sideload the ROM.",
+  url:"https://xdaforums.com/t/rom-16-axionaosp-2-9-gapps-vanilla-unofficial-fleur-miel.4805051/",
+  prereq:"My phone's bootloader is already unlocked ,have latest firmware installed, and I understand this ROM only works with its own recovery (TWRP and OrangeFox will result with a bootloop).",
+  files:[
+   {role:"boot", label:"boot.img", ext:".img", minMB:64, sha256:"", hint:"boot.img for fleur from the ROM's download page. The recovery is inside it."},
+   {role:"rom", label:"ROM Zip", ext:".zip", minMB:1500, codename:true, sha256:"", hint:"The main package, named like axion-NOESIS-...-UNOFFICIAL-...-fleur.zip."}],
+  plan:{recoveryName:"AxionAOSP Recovery", product:"fleur", flash:[{role:"boot", partition:"boot"}]},
+  steps:["Verify the boot.img and ROM zip","Phone in Bootloader mode (Power + Vol Down), connect via WebUSB","Flash boot.img","Reboot to recovery (the page does it, or pick 'Recovery mode' with the volume keys)","On phone: Factory reset -> Format data / factory reset","On phone: Apply update -> Apply from ADB, then sideload the ROM zip from this page","Reboot into AxionAOSP"]}]}
 ];
 
 /* ---------- Incremental SHA-256 ---------- */

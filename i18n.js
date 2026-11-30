@@ -42,15 +42,27 @@
   "install.banner": "<b>Работи днес:</b> Google Pixel 4 с LineageOS, HeckerOS и Evolution X; Google Pixel 6a с Evolution X и LineageOS; и Xiaomi Mi Pad 4 с PixelExperience Plus. Всички бяха инсталирани докрай на истински устройства, от Chrome на компютър. Всичко в инсталатора записва реално върху телефона, а флашването изтрива данните, така че го ползваш на собствен риск. Нужен е Chrome или Edge през https или localhost.",
 
   "status.h2": "Какво работи днес",
-  "status.thead": "<th>Телефон</th><th>ROM</th><th>Статус</th><th>Тествано с</th>",
-  "status.tbody":
-    "<tr><td>Google Pixel 4 (flame)</td><td>LineageOS 24.0</td><td><b>Работи</b></td><td>build 20261015</td></tr>"
-    + "<tr><td>Google Pixel 4 (flame)</td><td>HeckerOS 1.0 (Android 17)</td><td><b>Работи</b></td><td>build 20261026</td></tr>"
-    + "<tr><td>Google Pixel 4 (flame)</td><td>Evolution X, Android 17 (неофициален)</td><td><b>Работи</b></td><td>Android 17 build от темата на ROM-а</td></tr>"
-    + "<tr><td>Google Pixel 6a (bluejay)</td><td>Evolution X 11.11 (Android 16, официален)</td><td><b>Работи</b></td><td>build 20260915</td></tr>"
-    + "<tr><td>Google Pixel 6a (bluejay)</td><td>LineageOS (официален)</td><td><b>Работи</b></td><td>официален build от сайта на LineageOS</td></tr>"
-    + "<tr><td>Xiaomi Mi Pad 4 (clover)</td><td>PixelExperience Plus 13</td><td><b>Работи</b></td><td>build 20240126</td></tr>"
+  "status.single.thead": "<th>ROM</th><th>Статус</th><th>Тествано с</th>",
+  "status.multiple.thead": "<th>Телефон</th><th>ROM</th><th>Статус</th><th>Тествано с</th>",
+  "status.flame.tbody":
+    "<tr><td>LineageOS 24.0</td><td><b>Работи</b></td><td>build 20261015</td></tr>"
+    + "<tr><td>HeckerOS 1.0 (Android 17)</td><td><b>Работи</b></td><td>build 20261026</td></tr>"
+    + "<tr><td>Evolution X, Android 17 (неофициален)</td><td><b>Работи</b></td><td>Android 17 build от темата на ROM-а</td></tr>",
+  "status.bluejay.tbody":
+    "<tr><td>Evolution X 11.11 (Android 16, официален)</td><td><b>Работи</b></td><td>build 20260915</td></tr>"
+    + "<tr><td>LineageOS (официален)</td><td><b>Работи</b></td><td>официален build от сайта на LineageOS</td></tr>",
+  "status.clover.tbody":
+    "<tr><td>Xiaomi Mi Pad 4 (clover)</td><td>PixelExperience Plus 13</td><td><b>Работи</b></td><td>build 20240126</td></tr>"
     + "<tr><td>Xiaomi Mi Pad 4 Plus (clover)</td><td>PixelExperience Plus 13</td><td>Нетествано, същото кодово име</td><td></td></tr>",
+  "status.fleur.tbody":
+    "<tr><td>Redmi Note 11S NFC (fleur)</td><td>Project Infinity X v4.2</td><td><b>Работи</b></td><td>build 20261124</td></tr>"
+    + "<tr><td>POCO M4 Pro NFC (fleur)</td><td>Project Infinity X v4.2</td><td>Нетествано, същото кодово име</td><td></td></tr>"
+    + "<tr><td>Redmi Note 11S Non-NFC (miel)</td><td>Project Infinity X v4.2</td><td>Untested, same process as fleur, rom intercompatibility</td><td></td></tr>"
+    + "<tr><td>POCO M4 Pro Non-NFC (miel)</td><td>Project Infinity X v4.2</td><td>Untested, same process as fleur, rom intercompatibility</td><td></td></tr>"
+    + "<tr><td>Redmi Note 11S NFC (fleur)</td><td>AxionAOSP v2.9</td><td><b>Работи</b></td><td>build 20261011</td></tr>"
+    + "<tr><td>POCO M4 Pro NFC (fleur)</td><td>AxionAOSP v2.9</td><td>Нетествано, същото кодово име</td><td></td></tr>"
+    + "<tr><td>Redmi Note 11S Non-NFC (miel)</td><td>AxionAOSP v2.9</td><td>Untested, same process as fleur, rom intercompatibility</td><td></td></tr>"
+    + "<tr><td>POCO M4 Pro Non-NFC (miel)</td><td>AxionAOSP v2.9</td><td>Untested, same process as fleur, rom intercompatibility</td><td></td></tr>",
   "status.note": "Помогни ни да тестваме повече телефони: виж <a href=\"https://github.com/bobaka10/openflash#readme\">README файла</a>.",
 
   "guides.h2": "Ръководства",
@@ -254,6 +266,7 @@
   "unlock.tab.flame": "Google Pixel 4",
   "unlock.tab.bluejay": "Google Pixel 6a",
   "unlock.tab.clover": "Xiaomi Mi Pad 4",
+  "unlock.tab.fleur": "Xiaomi Redmi Note 11S / POCO M4 Pro",
 
   "unlock.flame.intro": "<h2>2. Google Pixel 4 (flame)</h2>"
     + "<p>Google позволява отключване на Pixel с една команда, а тази страница може да я изпрати вместо теб. Единственото изискване е телефонът да не е заключен за оператор.</p>"
