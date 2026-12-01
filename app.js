@@ -41,11 +41,11 @@ const DEVICES = [
    {role:"rom", label:"ROM Zip", ext:".zip", minMB:300, codename:true, sha256:"", hint:"The main package, named like lineage-24.0-...-nightly-bluejay-signed.zip, from the same build."}],
   plan:{recoveryName:"LineageOS recovery", product:"bluejay", flash:[{role:"boot", partition:"boot"},{role:"dtbo", partition:"dtbo", reboot:"bootloader"},{role:"vendor_boot", partition:"vendor_boot"}]},
   steps:["Verify the files (boot.img, dtbo.img, vendor_boot.img, ROM zip)","Phone in Bootloader mode (Power + Vol Down), connect via WebUSB","Flash boot.img and dtbo.img, then reboot to bootloader","Flash vendor_boot.img (Lineage Recovery)","Reboot to recovery (the page does it, or pick 'Recovery mode' with the volume keys)","On phone: Factory reset -> Format data / factory reset","On phone: Apply update -> Apply from ADB, then sideload the ROM zip from this page","Reboot into LineageOS"]},
- {id:"mistos", name:"Mist OS", src:"projectmistos.in, one maintainer", tag:"Community, untested — verify before flashing", kind:"exp",
-  desc:"AOSP-based ROM for the Pixel 6a maintained by one developer (Zabuka_Zuzu). The project's own site only provides the ROM zip (a GApps build and a smaller 'Mini' build) and does not publish a boot, dtbo or vendor_boot image, or its own recovery, for bluejay. No SHA-256 is published either. This entry therefore assumes you already have a bluejay-compatible custom recovery installed — it only reboots into that existing recovery and sideloads the Mist OS zip, nothing is flashed to the phone by this tool. Nobody has tested this specific ROM through OpenFlash yet, so double-check the project's own install guide and its Telegram group before relying on it.",
+ {id:"mistos", name:"Mist OS", src:"projectmistos.in, one maintainer", tag:"Community, tested", kind:"exp",
+  desc:"AOSP-based ROM for the Pixel 6a maintained by one developer (Zabuka_Zuzu). The project's own site only provides the ROM zip (a GApps build and a smaller 'Mini' build) and does not publish a boot, dtbo or vendor_boot image, or its own recovery, for bluejay. No SHA-256 is published either. This entry therefore assumes you already have a bluejay-compatible custom recovery installed — it only reboots into that existing recovery and sideloads the Mist OS zip, nothing is flashed to the phone by this tool. Tested end to end on a real Pixel 6a through OpenFlash, using Lineage Recovery. Expect two harmless prompts in recovery: 'Signature verification failed' and 'This package will downgrade your system'. Choose 'Install anyway'. Still check the project's own install guide and its Telegram group for the latest notes.",
   url:"https://projectmistos.in/devices/bluejay",
   needsRecoveryFrom:["lineage","evolutionx"],
-  prereq:"I already have a bluejay-compatible custom recovery installed and working on my phone (Mist OS does not provide its own recovery or boot/dtbo/vendor_boot images), and I understand this is an untested, single-maintainer community build with no published checksum.",
+  prereq:"I already have a bluejay-compatible custom recovery installed and working on my phone (Mist OS does not provide its own recovery or boot/dtbo/vendor_boot images), and I understand this is a single-maintainer community build with no published checksum.",
   files:[
    {role:"rom", label:"ROM Zip", ext:".zip", minMB:300, codename:true, sha256:"", hint:"From projectmistos.in/devices/bluejay: either MistOS-4.8-Opaline-16.0-GAPPS-...-bluejay-OFFICIAL.zip (includes Google apps) or MistOS-5.1-Beta-17.0-MINI-...-bluejay-OFFICIAL.zip (smaller Google package). Both are hosted on SourceForge."}],
   plan:{recoveryName:"your existing recovery", product:"bluejay", flash:[]},
@@ -83,17 +83,29 @@ const DEVICES = [
   plan:{recoveryName:"Evolution X recovery", product:"flame", flash:[{role:"dtbo", partition:"dtbo", reboot:"bootloader"},{role:"boot", partition:"boot"}]},
   steps:["Verify the files (dtbo.img, boot.img, ROM zip)","Phone in Bootloader mode (Power + Vol Down), connect via WebUSB","Flash dtbo.img, then reboot to bootloader","Flash boot.img","Reboot to recovery (or pick 'Recovery mode' with the volume keys)","On phone: Factory reset -> Format data / factory reset","On phone: Apply update -> Apply from ADB, then sideload the ROM zip from this page","Reboot into Evolution X"]}]},
 {id:"clover", brand:"Xiaomi", name:"Xiaomi Mi Pad 4 / 4 Plus", note:"clover · works, tested. Bootloader must be unlocked", unlock:"Needs a Mi account and a waiting period (often several days) to unlock. Wipes data.",
- prereq:"My tablet's bootloader is already unlocked, and I understand this ROM only works with its own PE recovery (TWRP and OrangeFox will not work).", roms:[
+ prereq:"My tablet's bootloader is already unlocked, and I understand each ROM here needs the recovery image its own thread names.", roms:[
  {id:"pe-plus", name:"PixelExperience Plus (Android 13)", src:"xdaforums.com, discontinued", tag:"Official, discontinued, tested", kind:"ok",
   desc:"Includes Google apps, so no GApps package is needed. It uses dynamic partitions, so it needs the PE recovery that comes with the ROM.",
   url:"https://xdaforums.com/t/rom-13-official-4-19-dynamicpartition-pixelexperience-plus-for-mi-pad-4-4-plus-discontinued.4551151/",
+  prereq:"My tablet's bootloader is already unlocked, and I understand this ROM only works with its own PE recovery (TWRP and OrangeFox will not work).",
   files:[
    {role:"recovery", label:"PE Recovery (recovery.img)", ext:".img", minMB:10, sha256:"", hint:"The recovery .img from the same folder as the ROM on the download page (a file of about 28 MB). Do not use TWRP or OrangeFox."},
    {role:"rom", label:"ROM zip", ext:".zip", minMB:300, codename:true, sha256:"", hint:"The ROM, for example PixelExperience_Plus_clover-13.0-20240126-2042-OFFICIAL.zip (about 1.6 GB). If the download keeps failing, pick a different mirror on the file host."}],
   plan:{products:["clover"], flash:[{role:"recovery", partition:"recovery"}],
    manualRecovery:"IMPORTANT: do NOT start Android now. If Android boots, the original recovery can replace the one you just flashed, and you would have to flash it again.\nOpen the recovery by hand:\n  1. Unplug the cable.\n  2. Hold Power + Volume Up on the tablet and keep holding them. The tablet restarts.\n  3. When the Mi logo appears, release Power but keep holding Volume Up until the PixelExperience recovery menu shows.\nStill Android or back at fastboot? Switch the tablet off, enter the bootloader with Power + Volume Down and flash the recovery again.",
    sideloadNote:"Messages about 'metadata' or 'libfs_mgr' during the first install are normal for this ROM, ignore them."},
-  steps:["Verify the files (recovery.img and the ROM zip)","Tablet in Fastboot mode (Power + Volume Down), connect via WebUSB","Flash recovery.img (PE Recovery)","Hold Power + Volume Up to open the recovery (do not boot Android first)","On the tablet: Factory reset -> Format data / factory reset","On the tablet: Apply update -> Apply from ADB, then sideload the ROM zip from this page","Reboot into PixelExperience"]}]}
+  steps:["Verify the files (recovery.img and the ROM zip)","Tablet in Fastboot mode (Power + Volume Down), connect via WebUSB","Flash recovery.img (PE Recovery)","Hold Power + Volume Up to open the recovery (do not boot Android first)","On the tablet: Factory reset -> Format data / factory reset","On the tablet: Apply update -> Apply from ADB, then sideload the ROM zip from this page","Reboot into PixelExperience"]},
+ {id:"lineage-clover", name:"LineageOS 23.2 (Android 16, unofficial)", src:"xdaforums.com, kyasu (one developer)", tag:"Community, unofficial", kind:"exp",
+  desc:"Unofficial LineageOS 23.2 (Android 16) for the Mi Pad 4 by kyasu, marked Stable by the developer. It has no Google apps. The developer's own flow: flash the recovery from fastboot, boot it with Volume Up + Power, optionally format data if MIUI or LineageOS 19.1 was installed before, then install the ROM zip. Use the Lineage recovery (recovery-clover-A16.img) from the thread: it supports adb sideload but cannot decrypt data, so install updates by sideload or from the SD card. The thread also offers a modified TWRP for A16; this page's sideload step is written for the Lineage recovery. Latest build: lineage-23.2-20261011-UNOFFICIAL-clover.zip.",
+  url:"https://xdaforums.com/t/rom-16-clover-lineageos-23-2-for-xiaomi-mi-pad-4-unofficial.4514507/",
+  prereq:"I read the XDA thread, I downloaded recovery-clover-A16.img (not an older TWRP or OrangeFox), and I understand this is an unofficial build by one developer.",
+  files:[
+   {role:"recovery", label:"Lineage Recovery (recovery-clover-A16.img)", ext:".img", minMB:10, sha256:"", hint:"recovery-clover-A16.img from the developer's SourceForge link in the XDA thread (about 28 MB). The ROM zip may also contain a recovery.img, but the thread names this file, so use it."},
+   {role:"rom", label:"ROM zip", ext:".zip", minMB:300, codename:true, sha256:"", hint:"lineage-23.2-20261011-UNOFFICIAL-clover.zip from the XDA thread (about 1.1 GB). Do not unzip it."}],
+  plan:{products:["clover"], flash:[{role:"recovery", partition:"recovery"}],
+   manualRecovery:"IMPORTANT: do NOT start Android now. If Android boots, the original recovery can replace the one you just flashed, and you would have to flash it again.\nOpen the recovery by hand:\n  1. Unplug the cable.\n  2. Hold Power + Volume Up on the tablet and keep holding them. The tablet restarts.\n  3. When the Mi logo appears, release Power but keep holding Volume Up until the recovery menu shows.\nStill Android or back at fastboot? Switch the tablet off, enter the bootloader with Power + Volume Down and flash the recovery again.",
+   sideloadNote:"Lineage recovery cannot decrypt data, so sideload is the way to install this ROM and its updates. Warnings about 'metadata' during the first install can be ignored."},
+  steps:["Verify the files (recovery-clover-A16.img and the ROM zip)","Tablet in Fastboot mode (Power + Volume Down), connect via WebUSB","Flash the recovery","Hold Power + Volume Up to open the recovery (do not boot Android first)","On the tablet: Factory reset -> Format data / factory reset (needed if MIUI or LineageOS 19.1 was installed before; back up the SD card first)","On the tablet: Apply update -> Apply from ADB, then sideload the ROM zip from this page","(Optional) Google apps: this page sideloads one zip only. For MindTheGapps 16.0.0-arm64, run Apply from ADB again with your own adb, before the first boot","Reboot into LineageOS"]}]}
 ];
 
 /* ---------- Incremental SHA-256 ---------- */
@@ -451,6 +463,7 @@ function render(){
       phase="connect"; base=""; say(t("connecting"));
       try{
         const {Flasher,FastbootError}=await load();
+        Flasher.resume();
         const fb=new Flasher();
         const info=await fb.connect();
         say(t("connected")(info));
@@ -503,9 +516,12 @@ function render(){
       say(t("sideloadPick"));
       let adb=null;
       try{
-        const {AdbSideloader}=await load();
+        const {AdbSideloader,Flasher:Fl}=await load();
+        Fl.pause();   // stop fastboot.js from grabbing/resetting the phone while it is in sideload mode
         const usb=await AdbSideloader.requestDevice();
         adb=new AdbSideloader(usb);
+        adb.log=m=>say("    [debug] "+m);
+        say("    [debug] sideload code v2026-12-02b, fastboot listener paused");
         await adb.open();
         const banner=await adb.connect();
         say(t("sideloadConnected")(banner.replace(/\0/g,"").slice(0,40),rom.name,mb(rom.size)));

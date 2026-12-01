@@ -19,7 +19,9 @@ Every ROM in the installer writes to the phone for real. There are no demo entri
 | Google Pixel 4 (`flame`) | Evolution X, Android 17 (unofficial) | ✅ Works | Android 17 build from the ROM thread |
 | Google Pixel 6a (`bluejay`) | Evolution X 11.11 (Android 16, official) | ✅ Works | build `20260915` |
 | Google Pixel 6a (`bluejay`) | LineageOS (official) | ✅ Works | official build from the LineageOS site |
+| Google Pixel 6a (`bluejay`) | Mist OS 5.1 Beta, Android 17 (community) | ✅ Works | MINI build `20261017`, sideloaded through Lineage Recovery |
 | Xiaomi Mi Pad 4 (`clover`) | PixelExperience Plus 13 | ✅ Works | build `20240126` |
+| Xiaomi Mi Pad 4 (`clover`) | LineageOS 23.2, Android 16 (unofficial) | ✅ Works | build `20261011`, `recovery-clover-A16.img` |
 | Xiaomi Mi Pad 4 Plus (`clover`) | PixelExperience Plus 13 | Untested, same codename as Mi Pad 4 | |
 
 Tested from Chrome on Windows. Chrome or Edge on a computer is required (WebUSB). Firefox and Safari do not support it.
@@ -67,10 +69,13 @@ Please read these before you flash. Most of them have a fix in the **Guides** se
 - **HeckerOS** is an unofficial development build by one developer. Its release notes say USB debugging is on by default and computers are accepted without an authorization prompt. Turn it off in Developer options after installing.
 - **Evolution X for the Pixel 4** is an unofficial build. The title of its XDA thread still says Android 16, but the linked post on page 9 has the Android 17 files. The installer links straight to that post.
 - **Evolution X for the Pixel 6a** has a Google apps build and a vanilla build. Use all four files from the same one.
+- **Mist OS for the Pixel 6a** ships only a ROM zip: no recovery, `boot`, `dtbo` or `vendor_boot` image. Install a recovery first by flashing LineageOS or Evolution X from this site (Lineage Recovery works), then sideload the Mist OS zip. In recovery you will see "Signature verification failed" and "This package will downgrade your system": both are expected, choose "Install anyway". Make sure the zip is named for `bluejay`, not another codename. The installer shows a warning screen about this when you pick Mist OS.
+- **LineageOS for the Mi Pad 4** is an unofficial build by kyasu (Android 16, kernel 4.4, stable according to the developer). Flow from the XDA thread: flash `recovery-clover-A16.img` (Lineage recovery, linked in the thread), open it with Power + Volume Up, format data if MIUI or LineageOS 19.1 was installed before, then sideload the ROM zip. No Google apps are included. MindTheGapps 16.0.0-arm64 can be added afterwards, but this page only sideloads one zip, so use your own adb for that. Lineage recovery cannot decrypt data, so updates go through sideload or the SD card. Tested end to end from the page.
 - The **Pixel 4 XL (`coral`)** and the **Mi Pad 4 Plus** are not tested. The installer stops if the phone's codename does not match the files' device.
 - The ROM download pages often do not publish a SHA-256. The checksum check is optional.
 
 **The code**
+- **USB payload sizes:** WebUSB does not send a zero-length packet after a transfer whose size is a multiple of the USB packet size, and the Mi Pad 4's Lineage recovery then never answers. The sideload client therefore never sends a payload whose length is a multiple of 64 bytes.
 - The built-in **ADB sideload client is minimal.** It only works with a recovery that is waiting in "Apply from ADB" (no authorization support) and has no resume if the cable is pulled.
 - There are **no automated tests.** The logic was checked against simulated USB devices and then by hand on the phones listed above.
 - Devices live in the `DEVICES` list in `app.js`. A separate JSON file per device with validation is planned.

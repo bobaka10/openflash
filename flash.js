@@ -9,7 +9,18 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 export { FastbootError };
 
 export class Flasher {
-  constructor(dev){ this.dev = dev || new FastbootDevice(); }
+  static paused = false;
+  /* fastboot.js registers a permanent USB "connect" listener. When the phone re-appears as an ADB
+     "sideload" device, that listener opens it, RESETS it and claims interface 0, which fights with the
+     ADB sideload client and stalls the transfer. pause() turns that handler into a no-op while we
+     sideload; resume() restores it for the next fastboot session. */
+  static pause(){ Flasher.paused = true; }
+  static resume(){ Flasher.paused = false; }
+  constructor(dev){
+    this.dev = dev || new FastbootDevice();
+    const orig = this.dev._validateAndConnectDevice.bind(this.dev);
+    this.dev._validateAndConnectDevice = (...a) => Flasher.paused ? Promise.resolve() : orig(...a);
+  }
   static supported(){ return typeof navigator !== "undefined" && !!navigator.usb; }
 
   /* Opens the browser's USB picker (fastboot.js does this itself, it takes no

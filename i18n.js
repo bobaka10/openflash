@@ -39,7 +39,7 @@
     + "<p>Избираш телефона си, после ROM-а, и следваш стъпките. Без команден ред и обикновено без допълнителен софтуер. Поддържат се както официални, така и ROM-ове от общността, всеки ясно обозначен. С отворен код — всеки може да добави устройство в GitHub.</p>"
     + "<p class=\"newhere\">Нов си в това? <a href=\"learn.html\"><b>Прочети какво е ROM, bootloader и recovery, с прости думи.</b></a></p>",
 
-  "install.banner": "<b>Работи днес:</b> Google Pixel 4 с LineageOS, HeckerOS и Evolution X; Google Pixel 6a с Evolution X и LineageOS; и Xiaomi Mi Pad 4 с PixelExperience Plus. Всички бяха инсталирани докрай на истински устройства, от Chrome на компютър. Всичко в инсталатора записва реално върху телефона, а флашването изтрива данните, така че го ползваш на собствен риск. Нужен е Chrome или Edge през https или localhost.",
+  "install.banner": "<b>Работи днес:</b> Google Pixel 4 с LineageOS, HeckerOS и Evolution X; Google Pixel 6a с Evolution X, LineageOS и Mist OS; и Xiaomi Mi Pad 4 с PixelExperience Plus и LineageOS. Всички бяха инсталирани докрай на истински устройства, от Chrome на компютър. Всичко в инсталатора записва реално върху телефона, а флашването изтрива данните, така че го ползваш на собствен риск. Нужен е Chrome или Edge през https или localhost.",
 
   "status.h2": "Какво работи днес",
   "status.thead": "<th>Телефон</th><th>ROM</th><th>Статус</th><th>Тествано с</th>",
@@ -49,7 +49,9 @@
     + "<tr><td>Google Pixel 4 (flame)</td><td>Evolution X, Android 17 (неофициален)</td><td><b>Работи</b></td><td>Android 17 build от темата на ROM-а</td></tr>"
     + "<tr><td>Google Pixel 6a (bluejay)</td><td>Evolution X 11.11 (Android 16, официален)</td><td><b>Работи</b></td><td>build 20260915</td></tr>"
     + "<tr><td>Google Pixel 6a (bluejay)</td><td>LineageOS (официален)</td><td><b>Работи</b></td><td>официален build от сайта на LineageOS</td></tr>"
+    + "<tr><td>Google Pixel 6a (bluejay)</td><td>Mist OS 5.1 Beta (Android 17)</td><td><b>Работи</b></td><td>MINI build 20261017, sideload през Lineage Recovery</td></tr>"
     + "<tr><td>Xiaomi Mi Pad 4 (clover)</td><td>PixelExperience Plus 13</td><td><b>Работи</b></td><td>build 20240126</td></tr>"
+    + "<tr><td>Xiaomi Mi Pad 4 (clover)</td><td>LineageOS 23.2 (неофициален)</td><td><b>Работи</b></td><td>build 20261011, recovery-clover-A16.img</td></tr>"
     + "<tr><td>Xiaomi Mi Pad 4 Plus (clover)</td><td>PixelExperience Plus 13</td><td>Нетествано, същото кодово име</td><td></td></tr>",
   "status.note": "Помогни ни да тестваме повече телефони: виж <a href=\"https://github.com/bobaka10/openflash#readme\">README файла</a>.",
 
