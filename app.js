@@ -55,7 +55,6 @@ const DEVICES = [
  {id:"lineage", name:"LineageOS", src:"lineageos.org", tag:"Official, tested", kind:"ok",
   desc:"Installed through Lineage Recovery.",
   url:"https://download.lineageos.org/devices/flame/builds",
-  prereq:"My Pixel 4 runs the latest stock Android 13 firmware. LineageOS requires it for the installed system (vendor firmware); with another version the ROM may fail to install or crash.",
   files:[
    {role:"dtbo", label:"dtbo.img", ext:".img", minMB:0.5, sha256:"", hint:"Download 'dtbo.img' from the LineageOS builds page for flame (same build as the ROM zip). It is flashed first, without it recovery will not boot."},
    {role:"boot", label:"Lineage Recovery (boot.img)", ext:".img", minMB:20, sha256:"", hint:"Download 'boot.img' from the same page. On Pixel 4 the recovery lives inside the boot image."},
@@ -169,6 +168,7 @@ en: {
   labels: ["Brand","Device","ROM","Files","Prepare","Install"],
   back: "Back",
   continue: "Continue",
+  unlockWord: "Unlock",
   noFileChosen: "No file chosen.",
   readyToVerify: "Ready to verify.",
   sumPlaceholder: "Optional: SHA-256 checksum, only if the download page shows one",
@@ -190,12 +190,12 @@ en: {
   whichDevice: (brand)=>"Which "+brand+" device do you want to flash?",
   chooseRom: (name)=>"Choose a ROM for "+name+".",
   source: (src)=>"Source: "+src,
-  getFiles: (name,id)=>"Get the right files for your "+name+" (codename: "+id+"). Three steps:",
-  getFilesSteps: (id)=>["Open the download page below.","Pick the build for the codename "+id+" and download the file(s) listed under the boxes.","Choose each downloaded file in its box. Files stay on your computer, nothing is uploaded."],
+  getFiles: (name,id)=>"Get the right files for your "+name+" (codename: "+id+"). Five steps:",
+  getFilesSteps: (id)=>["Open the download page with the button below.","On the opened tab, pick the version you want and download all the files listed below to your computer.","Attach the downloaded files in the matching boxes. They stay on your computer, nothing is uploaded.","Click the \"Verify file\" button under each box.","When every file is verified, click \"Continue\"."],
   openDlPage: (name)=>"Open "+name+" download page",
   noDlLink: "No download link has been added for this build yet. Use the maintainer's page and copy its checksum.",
   beforeInstall: (rom,dev)=>"Before you install "+rom+" on "+dev+", confirm each point.",
-  checklist: (unlock)=>["I backed up my data. Installing erases everything on the phone.","The battery is above 50% and I am using a good USB data cable plugged directly into the computer.","I closed other programs that use the phone over USB (adb, Android Studio, phone managers).","My bootloader is unlocked. "+unlock,"I understand the phone could be bricked and I do this at my own risk."],
+  checklist: (unlock)=>["I backed up my data. Installing erases everything on the phone.","The battery is above 50% and I am using a good USB data cable plugged directly into the computer.","I closed other programs that use the phone over USB (adb, Android Studio, phone managers).","My bootloader is unlocked. (Follow the steps on the page: {unlock})","I understand the phone could be bricked and I do this at my own risk."],
   expWarn: "This is an unofficial community build. I checked who made it and where it comes from.",
   installOn: (rom,dev)=>"Install "+rom+" on "+dev+". Verified files:",
   flashProcess: "Fastboot Flash Process:",
@@ -234,6 +234,7 @@ bg: {
   labels: ["Марка","Устройство","ROM","Файлове","Подготовка","Инсталация"],
   back: "Назад",
   continue: "Продължи",
+  unlockWord: "Отключване",
   noFileChosen: "Няма избран файл.",
   readyToVerify: "Готово за проверка.",
   sumPlaceholder: "По избор: SHA-256 контролна сума, само ако страницата за сваляне показва такава",
@@ -255,12 +256,12 @@ bg: {
   whichDevice: (brand)=>"Кое устройство "+brand+" искаш да флашнеш?",
   chooseRom: (name)=>"Избери ROM за "+name+".",
   source: (src)=>"Източник: "+src,
-  getFiles: (name,id)=>"Вземи правилните файлове за твоя "+name+" (кодово име: "+id+"). Три стъпки:",
-  getFilesSteps: (id)=>["Отвори страницата за сваляне по-долу.","Избери build-а за кодовото име "+id+" и свали файла(овете), изброени под полетата.","Избери всеки свален файл в неговото поле. Файловете остават на компютъра ти, нищо не се качва."],
-  openDlPage: (name)=>"Отвори страницата за сваляне на "+name,
+  getFiles: (name,id)=>"Вземи правилните файлове за твоя "+name+" (кодово име: "+id+"). Пет стъпки:",
+  getFilesSteps: (id)=>["Отвори страницата за сваляне на файловете с бутона по-долу.","В отворения tab избери коя версия искаш и свали на компютъра си всички файлове, посочени по-долу.","Прикачи свалените файлове в съответните полета. Те остават на компютъра ти, нищо не се качва.","Натисни бутона „Провери файла“ под всяко поле.","Когато всички файлове са проверени, натисни „Продължи“."],
+  openDlPageopenDlPage: (name)=>"Отвори страницата за сваляне на "+name,
   noDlLink: "Все още не е добавен линк за сваляне на този build. Ползвай страницата на автора и копирай контролната му сума.",
   beforeInstall: (rom,dev)=>"Преди да инсталираш "+rom+" на "+dev+", потвърди всяка точка.",
-  checklist: (unlock)=>["Направих резервно копие на данните си. Инсталацията изтрива всичко на телефона.","Батерията е над 50% и ползвам добър USB кабел за данни, включен директно в компютъра.","Затворих другите програми, които ползват телефона през USB (adb, Android Studio, мениджъри на телефони).","Bootloader-ът ми е отключен. "+unlock,"Разбирам, че телефонът може да се счупи и правя това на собствен риск."],
+  checklist: (unlock)=>["Направих резервно копие на данните си. Инсталацията изтрива всичко на телефона.","Батерията е над 50% и ползвам добър USB кабел за данни, включен директно в компютъра.","Затворих другите програми, които ползват телефона през USB (adb, Android Studio, мениджъри на телефони).","Bootloader-ът ми е отключен. (Изпълни стъпките от страница: {unlock})","Разбирам, че телефонът може да се счупи и правя това на собствен риск."],
   expWarn: "Това е неофициален build от общността. Проверих кой го е направил и откъде идва.",
   installOn: (rom,dev)=>"Инсталирай "+rom+" на "+dev+". Проверени файлове:",
   flashProcess: "Процес на флашване (Fastboot):",
@@ -430,7 +431,14 @@ function render(){
     if(S.rom.prereq) items.push(S.rom.prereq); else if(S.dev.prereq) items.push(S.dev.prereq);
     if(S.rom.kind==="exp") items.push(t("expWarn"));
     const cont=h("button",{className:"btn",textContent:t("continue"),disabled:true,onclick:()=>{S.step=5;render()}});
-    items.forEach(it=>stage.append(h("label",{className:"chk"},[h("input",{type:"checkbox",onchange:()=>{cont.disabled=stage.querySelectorAll("input:not(:checked)").length>0}}),h("span",{textContent:it})])));
+    items.forEach(it=>{
+      const span=h("span",{});
+      it.split("{unlock}").forEach((part,i)=>{
+        if(i>0) span.append(h("a",{href:"unlock.html",target:"_blank",rel:"noopener",textContent:t("unlockWord")}));
+        span.append(document.createTextNode(part));
+      });
+      stage.append(h("label",{className:"chk"},[h("input",{type:"checkbox",onchange:()=>{cont.disabled=stage.querySelectorAll("input:not(:checked)").length>0}}),span]));
+    });
     stage.append(nav(cont));
   } else {
     stage.append(h("p",{className:"sum",textContent:t("installOn")(S.rom.name,S.dev.name)}));
